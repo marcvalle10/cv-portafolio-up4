@@ -1,0 +1,718 @@
+/* 
+ACTIVIDAD 8 —
+Cambios nuevos:
+1) Carousel mínimo con scroll-snap.
+2) Botones prev/next para navegación.
+3) Modal simple para ampliar imágenes.
+4) Pulidos extra para figures con caption.
+*/
+
+
+/* ====== Reset y base ====== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    background: linear-gradient(180deg, #eaf2f8 0%, #f6fbff 100%);
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+
+/* Suaviza transiciones por defecto en elementos interactivos */
+
+a,
+button,
+.card,
+nav a {
+    transition: all .25s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Estado de enfoque accesible */
+
+:focus-visible {
+    outline: 3px solid #00d4ff;
+    outline-offset: 2px;
+}
+
+
+/* Reduce animación si el usuario lo pide */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ====== Header (nuevo fondo con overlay) ====== */
+
+header {
+    background: linear-gradient( to bottom right, rgba(44, 62, 80, .65), rgba(22, 160, 133, .65)), url("../img/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #f8fafc;
+    padding: clamp(36px, 7vw, 40px) 24px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+
+/* Sombra de texto para títulos (cambio 3) */
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 4.5vw, 48px);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+}
+
+header .muted {
+    margin: 0;
+    color: #e8f3ff;
+    opacity: .95;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .18);
+}
+
+
+/* ====== Navegación glassmorphism (cambio 1) ====== */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(52, 73, 94, .45);
+    /* semi-transparente */
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+
+@supports not ((backdrop-filter: blur(10px))) {
+    /* Fallback si el navegador no soporta blur */
+    nav {
+        background: rgba(52, 73, 94, .9);
+    }
+}
+
+nav ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 10px clamp(12px, 4vw, 24px);
+    display: flex;
+    gap: clamp(8px, 2vw, 18px);
+    justify-content: center;
+    max-width: 1150px;
+}
+
+nav li {
+    display: inline-flex;
+}
+
+nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    letter-spacing: .2px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .16);
+    /* Animación/elevación (cambio 4) */
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+nav a:hover,
+nav a:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+    background: rgba(255, 255, 255, .12);
+}
+
+
+/* ====== Secciones como tarjetas (cambio 5) ====== */
+
+main {
+    padding: 20px clamp(12px, 4vw, 24px);
+}
+
+section,
+article {
+    background: #ffffff;
+    border-radius: 14px;
+    margin: 14px auto;
+    padding: clamp(14px, 2.4vw, 22px);
+    max-width: 1100px;
+    border: 1px solid rgba(15, 23, 42, .06);
+    box-shadow: 0 6px 18px rgba(2, 8, 20, .05);
+    transform: translateZ(0);
+    /* para rendimiento */
+}
+
+section:hover,
+article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(2, 8, 20, .08);
+}
+
+
+/* Títulos secundarios con sutil text-shadow (cambio 3) */
+
+h2 {
+    color: #16a085;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+    margin-top: 0;
+}
+
+
+/* ====== Imágenes ====== */
+
+img {
+    width: min(100%, 260px);
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    display: block;
+}
+
+
+/* Galería responsive simple */
+
+.imagenes-proyecto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+
+/* ====== Botones / enlaces de acción (cambio 4) ====== */
+
+.linkedin-btn,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #0b1220;
+    background: #a7f3d0;
+    /* verde pastel */
+    border: 1px solid rgba(0, 0, 0, .06);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.linkedin-btn:hover,
+.btn:hover,
+.linkedin-btn:focus-visible,
+.btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+    background: #6ee7b7;
+    /* un poco más intenso al hover */
+}
+
+
+/* Variante secundaria */
+
+.btn.secondary {
+    background: #c7d2fe;
+    /* lavanda */
+}
+
+.btn.secondary:hover {
+    background: #a5b4fc;
+}
+
+
+/* ====== Grids utilitarios ====== */
+
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 860px) {
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ====== Footer ====== */
+
+footer {
+    background: #0f172a;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 16px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+
+/* ====== Extras de tipografía ====== */
+
+h3 {
+    margin-bottom: 8px;
+}
+
+ul {
+    padding-left: 18px;
+}
+
+
+/* ====== Helper para resaltar (ya existía) ====== */
+
+.highlight {
+    background: #fff3c4;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-weight: 700;
+}
+
+
+/* ====== Accesibilidad del nav en mobile ====== */
+
+@media (max-width: 720px) {
+    nav ul {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+
+/* ====== Pequeños pulidos a enlaces genéricos ====== */
+
+a {
+    color: #0ea5e9;
+}
+
+a:hover {
+    color: #0284c7;
+}
+
+
+/* (Opcional) Dale un contenedor al contenido si agregas <div class="wrap"> */
+
+.wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* ====== Estilos nuevos act_8 ====== */
+
+
+/* ====== Carousel mínimo (scroll-snap) ====== */
+
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, .06);
+    box-shadow: 0 6px 18px rgba(2, 8, 20, .05);
+    background: #fff;
+    margin-top: 12px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 12px;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel-track img {
+    flex: 0 0 80%;
+    max-width: 700px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    scroll-snap-align: center;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: #c7d2fe;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: .9;
+}
+
+.carousel-btn:hover {
+    background: #a5b4fc;
+}
+
+.carousel-btn.prev {
+    left: 8px;
+}
+
+.carousel-btn.next {
+    right: 8px;
+}
+
+
+/* Modal simple (para tus openModal/closeModal si decides usarlo) */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, .6);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 10px;
+}
+
+.modal .close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .1);
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+/* ---- Carrusel genérico (ya lo traías, agrego pulidos para figures) ---- */
+
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, .06);
+    background: #fff;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 16px;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(0, 0, 0, .08);
+    background: #c7d2fe;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: .9;
+}
+
+.carousel-btn:hover {
+    background: #a5b4fc;
+}
+
+.carousel-btn.prev {
+    left: 8px;
+}
+
+.carousel-btn.next {
+    right: 8px;
+}
+
+
+/* ---- Slides con figura + caption ---- */
+
+.imgbox {
+    flex: 0 0 80%;
+    /* ancho de cada slide (ajústalo si quieres ver más/menos a la vez) */
+    max-width: 720px;
+    scroll-snap-align: center;
+    margin: 0;
+}
+
+.imgbox img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, .06);
+}
+
+.cap {
+    font-size: .9rem;
+    color: #475569;
+    margin-top: 8px;
+    text-align: center;
+}
+
+@media (max-width: 720px) {
+    .imgbox {
+        flex-basis: 92%;
+    }
+    .imgbox img {
+        height: 260px;
+    }
+}
+
+
+/* ===========================
+   OVERRIDES — PALETA NEUTRA
+   Header/Nav/Footer full-bleed
+   Foto de perfil redonda
+   =========================== */
+
+
+/* Fondo base más neutro */
+
+body {
+    background: linear-gradient(180deg, #0b0b0b 0%, #151515 100%);
+    color: #e5e5e5;
+}
+
+
+/* Titulares más neutros (quitamos verde) */
+
+h2 {
+    color: #111;
+    /* sobre tarjetas blancas */
+    text-shadow: none;
+}
+
+h3 {
+    color: #1a1a1a;
+}
+
+
+/* Tarjetas siguen claras para contraste en tema oscuro */
+
+section,
+article {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, .08);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+    color: #111;
+    /* texto dentro de tarjetas */
+}
+
+
+/* ====== Full-bleed: header, nav y footer al 100% del viewport ====== */
+
+header,
+nav,
+footer {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
+
+/* Header neutro (oscuro) */
+
+header {
+    /* puedes mantener tu hero.jpg; si no existe, se verá el degradado */
+    background: linear-gradient(135deg, rgba(0, 0, 0, .85), rgba(20, 20, 20, .85)), url("../img/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #f5f5f5;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+header h1 {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+
+header .muted {
+    color: #e9e9e9;
+    opacity: .95;
+}
+
+
+/* Nav oscuro con vidrio suave */
+
+nav {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(10, 10, 10, .6);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+@supports not ((backdrop-filter: blur(10px))) {
+    nav {
+        background: rgba(10, 10, 10, .92);
+    }
+}
+
+nav a {
+    color: #f5f5f5;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background: rgba(255, 255, 255, .12);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+
+
+/* Footer negro */
+
+footer {
+    background: #0a0a0a;
+    color: #d4d4d4;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+
+/* Enlaces más neutros dentro de tarjetas blancas */
+
+a {
+    color: #111;
+}
+
+a:hover {
+    color: #000;
+}
+
+
+/* Botones neutros (oscuro) */
+
+.linkedin-btn,
+.btn {
+    color: #fff;
+    background: #111;
+    /* negro neutro */
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.linkedin-btn:hover,
+.btn:hover,
+.linkedin-btn:focus-visible,
+.btn:focus-visible {
+    background: #000;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+}
+
+
+/* Variante secundaria en gris */
+
+.btn.secondary {
+    background: #2b2b2b;
+}
+
+.btn.secondary:hover {
+    background: #1a1a1a;
+}
+
+
+/* Estado de enfoque visible pero neutro */
+
+:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 2px;
+}
+
+
+/* Imagen de perfil redonda SOLO en la sección Sobre mí */
+
+#about figure img {
+    width: 180px;
+    height: 180px;
+    /* cuadrada */
+    border-radius: 9999px;
+    /* círculo */
+    object-fit: cover;
+    border: 2px solid #111;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+
+/* ====== Carrusel en neutros ====== */
+
+.carousel {
+    background: #0f0f0f;
+    /* marco oscuro */
+    border: 1px solid rgba(255, 255, 255, .06);
+}
+
+.carousel-track {
+    padding: 16px;
+}
+
+.imgbox img,
+.carousel-track img {
+    border: 1px solid rgba(0, 0, 0, .12);
+}
+
+.cap {
+    color: #444;
+}
+
+
+/* caption sutil sobre tarjeta blanca */
+
+
+/* Botones del carrusel en gris/negro */
+
+.carousel-btn {
+    background: #1f1f1f;
+    border: 1px solid rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.carousel-btn:hover {
+    background: #0b0b0b;
+}
+
+
+/* Modal neutro */
+
+.modal {
+    background: rgba(0, 0, 0, .7);
+}
+
+.modal .close {
+    background: #111;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .12);
+}

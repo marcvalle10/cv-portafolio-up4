@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<!--
+Proyecto: mi sitio web personal
+Objetivo: practicar todos los puntos de la unidad 1
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina Vallejo Leyva Marcos</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+    <div class="wrap">
+        <!--Header: encabezado de la pagina -->
+        <header>
+            <p id="greeting" class="muted"></p><br>
+            <p class="muted">Ingeniero en Sistemas de Información</p><br>
+            <p class="muted">Soy Marcos Vallejo Leyva, un entusiasta de la programación y la tecnología.</p><br>
+            <p class="muted">Un espacio para compartir mis intereses y proyectos</p>
+        </header>
+
+        <!--Nav: barra de navegacion-->
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#about">Sobre mí</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#competencias">Competencias</a></li>
+                <li><a href="#education">Educación</a></li>
+                <li><a href="#certs">Certificaciones</a></li>
+                <li><a href="#experience">Experiencia</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#languages">Idiomas</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!--Main: contenido principal-->
+        <main>
+            <section id="home" aria-labelledby="home-title">
+                <h2 id="home-title">Inicio</h2>
+                <p>Bienvenido a mi sitio web personal. Aquí encontrarás información sobre mí, mis habilidades, experiencia y proyectos.</p>
+                <button id="downloadCvBtn" class="btn secondary">Descargar CV (PDF)</button>
+            </section>
+            <section id="about" aria-labelledby="about-title">
+                <h2 id="about-title">Sobre mí</h2>
+                <section aria-labelledby="perfil-title">
+                    <h2 id="perfil-title">Síntesis</h2>
+                    <p>
+                        Estudiante con interés en incorporarse al mercado laboral para poner en práctica conocimientos de programación y análisis de datos. Persona trabajadora, comunicativa y comprometida, con formación en desarrollo de soluciones tecnológicas y Big Data; experiencia
+                        en optimización de recursos, control de calidad y trabajo bajo presión para asegurar resultados eficientes.
+                        <!-- CV lines -->
+                    </p>
+                </section>
+                <p>Hola, soy Marcos Vallejo Leyva, un entusiasta del desarrollo web y la tecnología. Me encanta aprender nuevas habilidades y compartir mis conocimientos con la comunidad.</p>
+                <!-- Lista de pasatiempos -->
+                <h3>Mis pasatiempos</h3>
+                <ul>
+                    <li>Programación</li>
+                    <li>Lectura de libros técnicos</li>
+                    <li>Juegos de mesa</li>
+                    <li>Senderismo</li>
+                </ul>
+                <figure>
+                    <!-- Imagen de perfil o de algo que quiera poner-->
+                    <img src="img/foto.jpg" alt="Foto de Marcos Vallejo Leyva">
+                    <figcaption>Foto de Marcos Vallejo Leyva</figcaption>
+                </figure>
+            </section>
+            <section id="skills" aria-labelledby="skills-title">
+                <!-- Lista de habilidades -->
+                <h2 id="skills-title">Habilidades</h2>
+                <ul>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>Git y GitHub</li>
+                </ul>
+            </section>
+            <section id="competencias" aria-labelledby="competencias-title">
+                <h2 id="competencias-title">Competencias</h2>
+                <ul class="dos-columnas">
+                    <li>Trabajo en equipo</li>
+                    <li>Capacidad analítica</li>
+                    <li>Trabajo bajo presión</li>
+                    <li>Control de calidad</li>
+                    <li>Optimización de recursos</li>
+                    <li>Comunicación efectiva</li>
+                    <li>Ofimática y software</li>
+                    <li>Negociación y resolución de conflictos</li>
+                    <li>Responsabilidad</li>
+                    <li>Empatía</li>
+                </ul>
+            </section>
+
+            <section id="education" aria-labelledby="education-title">
+                <h2 id="education-title">Educación</h2>
+                <article>
+                    <h3>Ing. en Sistemas de Información — Universidad de Sonora (UNISON)</h3>
+                    <p><strong>Agosto 2022 – Mayo 2027</strong> · Hermosillo, Sonora · Actualmente cursando (7.º semestre)</p>
+                    <ul>
+                        <li>Formación en desarrollo, implementación y gestión de sistemas de información.</li>
+                        <li>Competencias en análisis de datos, programación, testing de software y desarrollo de aplicaciones.</li>
+                        <li>Participación en proyectos con metodologías ágiles (Scrum y Kanban).</li>
+                        <li>Enfoque en soluciones innovadoras y optimización de procesos tecnológicos.</li>
+                    </ul>
+                </article>
+            </section>
+            <section id="certs" aria-labelledby="certs-title">
+                <h2 id="certs-title">Certificaciones y cursos</h2>
+                <ul>
+                    <li>Elements of AI — 50 h</li>
+                    <li>Gestión de Proyectos con Metodologías Ágiles y Enfoques Lean — 40 h</li>
+                    <li>Habilidades para el Empleo — 30 h</li>
+                    <li>Herramientas para la Nueva Empleabilidad — 8 h</li>
+                </ul>
+            </section>
+
+            <section id="experience" aria-labelledby="experience-title">
+                <h2 id="experience-title">Experiencia</h2>
+                <p>Experiencia laboral:</p>
+                <ul>
+                    <li>Desarrollo de aplicaciones web con HTML, CSS y JavaScript</li>
+                    <li>Desarrollo de aplicaciones de escritorio con Python</li>
+                </ul>
+            </section>
+            <section id="projects" aria-labelledby="projects-title">
+                <h2 id="projects-title">Proyectos</h2>
+                <article>
+                    <h3>Proyecto 1: App Web para INOXSON</h3>
+                    <p>Actualmete estoy diseñando una app web para INOXSON, un negocio local de Hermosillo, Son. El proyecto consiste en una app web para un negocio de fabricacion de muebles de acero inoxidable con la finalidad de que manejen sus procesos
+                        internos, como lo seria la gestion de los clientes, sus cotizacion, facturas, transacciones financieras, registro de usuarios(solo por el admin), entre otras funciones que se agregaran para ir gestionando el manejo del negocio
+                        puesto que de momento lo hacen de forma mas analoga o en excel.</p>
+                    <p>Lenguajes utilizados:</p>
+                    <p>HTML, CSS, JavaScript, PHP, MySQL, Bootstrap</p>
+
+                    <div class="imagenes-proyecto">
+                        <div class="carousel" data-carousel>
+                            <button class="carousel-btn prev" aria-label="Anterior" data-carousel-prev>&larr;</button>
+
+                            <div class="carousel-track" data-carousel-track>
+                                <img src="img/p1f1.png" alt="App INOXSON captura 1">
+                                <img src="img/p1f2.png" alt="App INOXSON captura 2">
+                                <img src="img/p1f3.png" alt="App INOXSON captura 3">
+                                <img src="img/p1f4.png" alt="App INOXSON captura 4">
+                            </div>
+
+                            <button class="carousel-btn next" aria-label="Siguiente" data-carousel-next>&rarr;</button>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px" class="enlace-github">
+                        <a href="https://github.com/marcvalle10/INOXSON.github.io.git" target="_blank" class="linkedin-btn"><i class="fab fa-linkedin"></i> Ver en GitGub</a>
+                    </div>
+                </article>
+
+
+                <article>
+                    <h3>Proyecto 2: App Gestion De Ligas Gamer. </h3>
+                    <p>Igual que el proyecto 1, acttualmente estoy mejorando este proyecto en cuanto a diseño y agregando funcionalidades extras o que me faltaban al inicio; a pesar de ser de mi 4 semestre en universidad. Esto con la finalidad de poder realizar
+                        testeos como QA para una materia de la carrera, esta aplicación es un "Sistema de Gestión Deportiva de ligas gamer" que permite gestionar diferentes aspectos relacionados con partidas y competiciones referentes a videojuegos, entre
+                        otras funcionalidades. Está diseñada con una interfaz gráfica de usuario (GUI) utilizando la biblioteca Swing de Java y MySQL con postgreSQL.</p>
+                    <p>Lenguajes utilizados:</p>
+                    <p>Java, MySQL con postgreSQL</p>
+
+
+                    <div class="imagenes-proyecto">
+                        <img class="img-estandar" src="img/p1f2.png" alt="App Web para INOXSON 1" onclick="openModal('p2f1.png')">
+                        <img src="img/p2f2.png" alt="App Web para INOXSON 2" onclick="openModal('p2f2.png')">
+                    </div>
+                    <div>
+                        <a href="https://github.com/marcvalle10/Gaming_Leagues.git" target="_blank" class="linkedin-btn"><i class="fab fa-linkedin"></i> Ver en GitGub</a>
+                    </div>
+                </article>
+                <article>
+                    <h3>Proyecto 3: PokeApi. </h3>
+                    <p>La aplicación desarrollada con PokeAPI permite visualizar datos de Pokémon en formato de tarjetas coleccionables usando Java. El usuario puede filtrar personajes por especie u otras características, y al seleccionar una opción, se
+                        cargan los personajes correspondientes en un combo-box para su visualización. También es posible buscar Pokémon por nombre. El programa incluye manejo de excepciones, configuración mediante archivos de propiedades, bitácoras (Logger),
+                        uso de hilos, acceso a la API REST con URL/URLConnection y procesamiento de JSON con GSON.</p>
+                    <p>Lenguajes utilizados:</p>
+                    <p>Java, JSON - GSON</p>
+
+                    <div class="imagenes-proyecto">
+                        <img src="img/p3.png" alt="App Web para INOXSON 1" onclick="openModal('p3.png')">
+                    </div>
+                    <div>
+                        <a href="https://github.com/marcvalle10/PokeApi.git" target="_blank" class="linkedin-btn"><i class="fab fa-linkedin"></i> Ver en GitGub</a>
+                    </div>
+                </article>
+                <article>
+                    <h3>Proyecto 4: Juego de Breakout. </h3>
+                    <p>El BreakoutGame es una implementación del clásico juego Breakout, donde el jugador controla una barra que mueve de izquierda a derecha para golpear una pelota que destruye ladrillos en la parte superior de la pantalla. El juego se
+                        desarrolla en una ventana de 800x600 píxeles, con una segunda ventana que muestra los puntos y el tiempo. Se puede pausar con la tecla "P" y reanudar con la barra espaciadora. El jugador puede ajustar la velocidad del juego con
+                        las teclas "+" y "-", ganando puntos tanto por golpear la pelota como por romper ladrillos.</p>
+                    <p>Lenguajes utilizados:</p>
+                    <p>Java</p>
+                    <div class="imagenes-proyecto">
+                        <img src="img/p4.png" alt="App Web para INOXSON 1" onclick="openModal('p4.png')">
+                    </div>
+                    <div>
+                        <a href="https://github.com/marcvalle10/BreakoutGame.git" target="_blank" class="linkedin-btn"><i class="fab fa-linkedin"></i> Ver en GitGub</a>
+                    </div>
+                </article>
+                <article>
+                    <h3>Proyecto 5: Programa Delfín — Predicción y análisis de la calidad del aire</h3>
+                    <p>
+                        Proyecto de investigación dentro del <strong>Programa Delfín 2025</strong>, enfocado en el uso de
+                        <em>modelos de aprendizaje automático</em> para predecir y analizar la calidad del aire en zonas urbanas. Se emplearon datasets históricos de contaminantes (PM2.5, PM10, NO₂, SO₂, CO, O₃) y se aplicaron modelos de regresión y clasificación
+                        para estimar el <strong>Índice de Calidad del Aire (AQI)</strong>.
+                    </p>
+                    <p>
+                        El trabajo se centra en <strong>México</strong>, con énfasis en el estado de Sonora, y busca generar aportes para la toma de decisiones ambientales, políticas públicas y la concientización social sobre la contaminación.
+                    </p>
+                    <p><strong>Lenguajes y herramientas utilizadas:</strong> Python, Pandas, Scikit-learn, Matplotlib, LaTeX.</p>
+
+                    <div class="carousel" data-carousel>
+                        <button class="carousel-btn prev" aria-label="Anterior" data-carousel-prev>&larr;</button>
+
+
+                        <div class="carousel-track" data-carousel-track>
+                            <figure class="imgbox">
+                                <img src="./img/distribucionaqi.jpg" alt="Distribución de valores de AQI" />
+                                <figcaption class="cap">Distribución de valores de AQI por dataset.</figcaption>
+                            </figure>
+
+                            <figure class="imgbox">
+                                <img src="./img/ranking_paises.jpg" alt="Ranking de países por índice de contaminantes" />
+                                <figcaption class="cap">Ranking de países por índice de contaminantes.</figcaption>
+                            </figure>
+
+                            <figure class="imgbox">
+                                <img src="./img/aaplot2.jpg" alt="Conteo de entradas por estado para el dataset 1" />
+                                <figcaption class="cap">Conteo de entradas por estado para el dataset 1.</figcaption>
+                            </figure>
+
+                            <figure class="imgbox">
+                                <img src="./img/fig_4.jpg" alt="Matriz de correlación del Dataset 1 transformado" />
+                                <figcaption class="cap">Matriz de correlación del Dataset 1 transformado.</figcaption>
+                            </figure>
+
+                            <figure class="imgbox">
+                                <img src="./img/boxplot_aqi.jpg" alt="Boxplot de AQI (mín, máx, promedio) Dataset 1 transformado" />
+                                <figcaption class="cap">Valores de AQI mínimo, máximo y promedio (Dataset 1 transformado).</figcaption>
+                            </figure>
+
+                            <figure class="imgbox">
+                                <img src="./img/fig_contaminantes_paises.jpg" alt="Distribución de contaminantes por país" />
+                                <figcaption class="cap">Distribución de contaminantes por país.</figcaption>
+                            </figure>
+
+                            <figure class="imgbox">
+                                <img src="./img/fig_dist_mexico.jpg" alt="Distribución horaria de contaminantes en 3 estados de México" />
+                                <figcaption class="cap">Distribución horaria de contaminantes en 3 estados de México.</figcaption>
+                            </figure>
+                        </div>
+
+                        <button class="carousel-btn next" aria-label="Siguiente" data-carousel-next>&rarr;</button>
+                    </div>
+
+                    <div style="margin-top:12px">
+                        <a href="https://marcvalle10.github.io/Act_3_FrontEnd/" target="_blank" class="linkedin-btn">Ver sitio del proyecto</a>
+                    </div>
+                </article>
+
+
+            </section>
+            <section id="languages" aria-labelledby="languages-title">
+                <h2 id="languages-title">Idiomas</h2>
+                <ul>
+                    <li>Español — Lengua materna</li>
+                    <li>Inglés — Nivel B1 (Intermedio)</li>
+                </ul>
+            </section>
+
+
+            <section id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">Contacto</h2>
+                <p>Puedes contactarme a través de los siguientes medios:</p>
+                <ul>
+                    <a href="mailto:marcosvalle546@gmail.com">marcosvalle546@gmail.com</a>
+                    <li>Telefono: 622 172 4807</li>
+
+                    <li>LinkedIn: <a href="https://www.linkedin.com/in/marcos-vallejo-0534ab323" target="_blank" rel="noopener">/marcos-vallejo-0534ab323</a></li>
+
+                </ul>
+            </section>
+        </main>
+
+
+
+        <script>
+            // ============ 1) Mensaje de bienvenida dinámico ============
+            (function saludoDinamico() {
+                const el = document.getElementById('greeting');
+                if (!el) return;
+                const ahora = new Date();
+                const hora = ahora.getHours();
+                let saludo = '¡Hola!';
+                if (hora >= 5 && hora < 12) saludo = '¡Buenos días, bienvenido a mi portafolio!';
+                else if (hora >= 12 && hora < 19) saludo = '¡Buenas tardes, bienvenido a mi portafolio!';
+                else saludo = '¡Buenas noches, bienvenido a mi portafolio!';
+
+                const fecha = ahora.toLocaleDateString('es-MX', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                el.textContent = `${saludo} Hoy es ${fecha}.`;
+            })();
+
+            // ============ 2) Descarga de PDF con JS ============
+            (function descargaCV() {
+                const btn = document.getElementById('downloadCvBtn');
+                if (!btn) return;
+
+                const CV_PATH = 'docs/cv_Marcos.pdf';
+
+                btn.addEventListener('click', async() => {
+
+                    const isFileProto = location.protocol === 'file:';
+
+                    if (!isFileProto) {
+
+                        try {
+                            const head = await fetch(CV_PATH, {
+                                method: 'HEAD'
+                            });
+                            if (!head.ok) throw new Error();
+                        } catch {
+                            alert('No pude encontrar el CV. Verifica que exista en: ' + CV_PATH);
+                            return;
+                        }
+                    }
+
+                    // Abrir/descargar
+                    const a = document.createElement('a');
+                    a.href = CV_PATH;
+                    a.setAttribute('download', 'CV_Marcos_Vallejo_Leyva.pdf');
+                    a.target = '_blank'; // lo abre si el navegador no respeta "download"
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                });
+            })();
+
+            // ============ 3) Carrusel (prev/next por scroll) ============
+            (function carruseles() {
+                document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+                    const track = carousel.querySelector('[data-carousel-track]');
+                    const prev = carousel.querySelector('[data-carousel-prev]');
+                    const next = carousel.querySelector('[data-carousel-next]');
+                    if (!track) return;
+
+                    const scrollByOne = function() {
+                        return track.clientWidth * 0.9;
+                    };
+
+                    if (prev) {
+                        prev.addEventListener('click', function() {
+                            track.scrollBy({
+                                left: -scrollByOne(),
+                                behavior: 'smooth'
+                            });
+                        });
+                    }
+                    if (next) {
+                        next.addEventListener('click', function() {
+                            track.scrollBy({
+                                left: scrollByOne(),
+                                behavior: 'smooth'
+                            });
+                        });
+                    }
+
+                    carousel.addEventListener('keydown', function(e) {
+                        if (e.key === 'ArrowLeft' && prev) prev.click();
+                        if (e.key === 'ArrowRight' && next) next.click();
+                    });
+
+                    carousel.tabIndex = 0;
+                });
+            })();
+
+
+            // ============ (Opcional) Modal simple para ampliar imagen ============
+            function openModal(src) {
+                const modal = document.getElementById("myModal");
+                const imgModal = document.getElementById("imgModal");
+                if (!modal || !imgModal) return;
+                modal.style.display = "flex";
+                imgModal.src = src;
+            }
+
+            function closeModal() {
+                const modal = document.getElementById("myModal");
+                if (modal) modal.style.display = "none";
+            }
+        </script>
+
+
+
+        <footer>
+            <p>&copy; 2025 Marcos Vallejo Leyva. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+</body>
+
+
+</html>
